@@ -1,10 +1,6 @@
 import Image from "next/image";
 
-const tools = [
-  { name: "Protect", detail: "Inspect and clean your files on your device.", processing: "Local processing" },
-  { name: "Download", detail: "Retrieve public files through a controlled relay.", processing: "Network-assisted" },
-  { name: "Share", detail: "Send temporary links to files encrypted on your device.", processing: "Encrypted cloud storage" },
-];
+import ToolCatalog from "./catalog";
 
 export default function Home() {
   return (
@@ -35,19 +31,7 @@ export default function Home() {
       </section>
       <section id="tools" className="shell py-16" aria-labelledby="tools-title">
         <h2 id="tools-title" className="font-serif text-4xl sm:text-5xl">Protect. Download. Share.</h2>
-        <a href="/tools/url-cleaner" className="mt-5 inline-block font-semibold underline underline-offset-4">Open URL Tracking Cleaner</a>
-        <a href="/tools/jpeg-privacy" className="mt-5 ml-5 inline-block font-semibold underline underline-offset-4">Open JPEG Metadata Inspector &amp; Cleaner</a>
-        <a href="/tools/file-encryption" className="mt-5 ml-5 inline-block font-semibold underline underline-offset-4">Open Local File Encryption</a>
-        <a href="/tools/checksum" className="mt-5 ml-5 inline-block font-semibold underline underline-offset-4">Open SHA-256 File Checksum</a>
-        <ul className="mt-8 grid gap-5 md:grid-cols-3">
-          {tools.map((tool) => (
-            <li key={tool.name} className="tool p-5">
-              <p className="eyebrow">{tool.processing} · Planned</p>
-              <h3 className="mt-3 font-serif text-3xl">{tool.name}</h3>
-              <p className="mt-2">{tool.detail}</p>
-            </li>
-          ))}
-        </ul>
+        <ToolCatalog />
       </section>
       <section id="about" className="about">
         <div className="shell py-14">
