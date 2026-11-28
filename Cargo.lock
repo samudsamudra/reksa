@@ -856,6 +856,9 @@ dependencies = [
 [[package]]
 name = "reksa-core"
 version = "0.1.0"
+dependencies = [
+ "url",
+]
 
 [[package]]
 name = "ring"
