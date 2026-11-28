@@ -17,10 +17,10 @@ async function run() {
 
     const source = await page.evaluate(() => {
       const canvas = document.createElement("canvas");
-      canvas.width = canvas.height = 2;
+      canvas.width = canvas.height = 32;
       const context = canvas.getContext("2d");
       context.fillStyle = "#ff0000";
-      context.fillRect(0, 0, 2, 2);
+      context.fillRect(0, 0, 32, 32);
       return canvas.toDataURL().split(",")[1];
     });
     await page.getByLabel("PNG image (up to 16 MiB)", { exact: true }).setInputFiles({
@@ -30,6 +30,12 @@ async function run() {
       await page.locator(`input[name="${field}"]`).fill(value);
     }
     await page.getByRole("button", { name: "Add redaction" }).click();
+    const canvas = page.getByRole("img", { name: "Image preview with applied redactions" });
+    const bounds = await canvas.boundingBox();
+    await page.mouse.move(bounds.x + 2, bounds.y + 2);
+    await page.mouse.down();
+    await page.mouse.move(bounds.x + 10, bounds.y + 10);
+    await page.mouse.up();
     await page.getByRole("button", { name: "Export PNG" }).click();
     const downloadEvent = page.waitForEvent("download");
     await page.getByRole("link", { name: "Download redacted PNG" }).click();
@@ -40,10 +46,10 @@ async function run() {
       image.src = `data:image/png;base64,${encoded}`;
       await image.decode();
       const canvas = document.createElement("canvas");
-      canvas.width = canvas.height = 2;
+      canvas.width = canvas.height = 32;
       const context = canvas.getContext("2d");
       context.drawImage(image, 0, 0);
-      return Array.from(context.getImageData(0, 0, 2, 1).data);
+      return [ ...context.getImageData(2, 2, 1, 1).data, ...context.getImageData(11, 2, 1, 1).data ];
     }, bytes);
     assert.deepEqual(pixels, [0, 0, 0, 255, 255, 0, 0, 255]);
     assert.deepEqual(external, []);

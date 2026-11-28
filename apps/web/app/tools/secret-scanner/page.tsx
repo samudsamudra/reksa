@@ -1,5 +1,7 @@
 "use client";
 
+import ToolLayout from "../../tool-layout";
+
 import { useEffect, useRef, useState } from "react";
 
 const labels: Record<number, string> = {
@@ -58,7 +60,7 @@ export default function SecretScanner() {
   }
 
   return (
-    <main className="shell py-12">
+    <ToolLayout tool="secrets">
       <a href="/#tools" className="underline">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">Secret Scanner</h1>
       <p className="mt-4 max-w-prose">Check a text file for private key headers, credential assignments, and URLs with embedded credentials. The file stays in your browser.</p>
@@ -82,6 +84,6 @@ export default function SecretScanner() {
         </section>
       )}
       <p className="mt-8 max-w-prose">This scan uses a limited set of patterns and does not verify whether credentials are valid. Review files manually before sharing and rotate any credential you know was exposed.</p>
-    </main>
+    </ToolLayout>
   );
 }

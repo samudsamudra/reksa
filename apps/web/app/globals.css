@@ -153,3 +153,19 @@ main.shell .cta:hover:not(:disabled) { background: var(--cream-beige); }
 @media (max-width: 24rem) {
   .shell { width: calc(100% - 2rem); }
 }
+
+.tool-layout { display: grid; align-items: start; gap: 2rem; padding-block: clamp(2rem, 5vw, 4rem); }
+.tool-workspace { min-width: 0; overflow-wrap: anywhere; }
+.tool-guide { border: 1px solid color-mix(in srgb, var(--warm-taupe) 44%, transparent); border-radius: 1rem; background: var(--cream-beige); padding: clamp(1rem, 3vw, 1.65rem); }
+.tool-guide h2 { margin-top: 1rem; font: 400 2rem/1.1 Georgia, serif; letter-spacing: -.035em; }
+.tool-guide section { margin-top: 1rem; }
+.tool-guide section + section { border-top: 1px solid color-mix(in srgb, var(--warm-taupe) 35%, transparent); padding-top: 1rem; }
+.tool-guide h3 { font-weight: 700; font-size: .9rem; }
+.tool-guide p { margin-top: .35rem; color: var(--muted); line-height: 1.6; font-size: .9rem; }
+.guide-switch { display: flex; flex-wrap: wrap; gap: .35rem; }
+.guide-switch button { border: 1px solid var(--warm-taupe); border-radius: 999px; padding: .35rem .7rem; font-size: .8rem; font-weight: 650; }
+.guide-switch button[aria-pressed="true"] { background: var(--espresso); border-color: var(--espresso); color: var(--warm-white); }
+.redaction-canvas { display: block; height: auto; max-width: 100%; outline: 1px solid var(--warm-taupe); touch-action: none; cursor: crosshair; }
+@media (min-width: 52rem) {
+  .tool-layout { grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem); gap: clamp(2rem, 5vw, 5rem); }
+}

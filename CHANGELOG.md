@@ -8,3 +8,4 @@
 - Documented processing boundaries and security release gates for network-assisted downloading and encrypted sharing.
 - Added a local text-file secret scanner that reports categories and line numbers without displaying credentials.
 - Added batch URL cleaning for up to 100 links with skipped-line reporting and a copy action.
+- Added English and Indonesian tool guides and pointer-based PNG redaction.

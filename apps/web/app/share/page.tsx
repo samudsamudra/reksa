@@ -1,5 +1,7 @@
 "use client";
 
+import ToolLayout from "../tool-layout";
+
 import { useEffect, useState, type FormEvent } from "react";
 import { localShareEnabled, revokeShare, uploadShare } from "../../lib/share-client.mjs";
 
@@ -53,7 +55,7 @@ export default function SharePage() {
   }
 
   return (
-    <main className="shell py-12">
+    <ToolLayout tool="share">
       <a href="/#tools" className="underline">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">Secure Share</h1>
       {enabled ? (
@@ -77,6 +79,6 @@ export default function SharePage() {
           )}
         </>
       ) : <p className="mt-4">Secure Share is available only in the opted-in local development environment.</p>}
-    </main>
+    </ToolLayout>
   );
 }

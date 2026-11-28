@@ -1,5 +1,7 @@
 "use client";
 
+import ToolLayout from "../../tool-layout";
+
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { downloadShare, localShareEnabled } from "../../../lib/share-client.mjs";
@@ -35,7 +37,7 @@ export default function ShareRecipient() {
   }
 
   return (
-    <main className="shell py-12">
+    <ToolLayout tool="recipient">
       <a href="/#tools" className="underline">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">Open a shared file</h1>
       {enabled ? (
@@ -46,6 +48,6 @@ export default function ShareRecipient() {
           {download && <a href={download} download="restored-file" className="mt-3 inline-block underline">Download decrypted file</a>}
         </>
       ) : <p className="mt-4">Local Secure Share is disabled.</p>}
-    </main>
+    </ToolLayout>
   );
 }

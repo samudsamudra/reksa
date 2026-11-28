@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import ToolLayout from "../../tool-layout";
+
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
 import { MAX_PNG_BYTES, pngDimensions, redactionRect } from "./redaction.mjs";
 
 type Rectangle = { x: number; y: number; width: number; height: number };
 
 export default function RedactImage() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const drag = useRef<{ pointer: number; x: number; y: number } | null>(null);
+  const [draft, setDraft] = useState<Rectangle>();
   const [image, setImage] = useState<ImageBitmap>();
   const [rectangles, setRectangles] = useState<Rectangle[]>([]);
   const [message, setMessage] = useState("");
@@ -28,7 +32,11 @@ export default function RedactImage() {
     context.drawImage(image, 0, 0);
     context.fillStyle = "#000";
     for (const area of rectangles) context.fillRect(area.x, area.y, area.width, area.height);
-  }, [image, rectangles]);
+    if (draft) {
+      context.fillStyle = "rgba(0, 0, 0, 0.65)";
+      context.fillRect(draft.x, draft.y, draft.width, draft.height);
+    }
+  }, [image, rectangles, draft]);
 
   function clearDownload() {
     setDownload("");
@@ -36,6 +44,8 @@ export default function RedactImage() {
   }
 
   async function load(file?: File) {
+    drag.current = null;
+    setDraft(undefined);
     setImage(undefined);
     setRectangles([]);
     clearDownload();
@@ -58,9 +68,53 @@ export default function RedactImage() {
     }
   }
 
+  function point(event: PointerEvent<HTMLCanvasElement>) {
+    const target = event.currentTarget;
+    const bounds = target.getBoundingClientRect();
+    return {
+      x: Math.max(0, Math.min(target.width, (event.clientX - bounds.left) * target.width / bounds.width)),
+      y: Math.max(0, Math.min(target.height, (event.clientY - bounds.top) * target.height / bounds.height)),
+    };
+  }
+
+  function areaBetween(start: { x: number; y: number }, end: { x: number; y: number }) {
+    const x = Math.floor(Math.min(start.x, end.x));
+    const y = Math.floor(Math.min(start.y, end.y));
+    return {
+      x, y,
+      width: Math.ceil(Math.max(start.x, end.x)) - x,
+      height: Math.ceil(Math.max(start.y, end.y)) - y,
+    };
+  }
+
+  function startDrag(event: PointerEvent<HTMLCanvasElement>) {
+    if (busy || drag.current || event.button !== 0 || rectangles.length >= 100) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = { pointer: event.pointerId, ...point(event) };
+  }
+
+  function moveDrag(event: PointerEvent<HTMLCanvasElement>) {
+    if (drag.current?.pointer === event.pointerId) setDraft(areaBetween(drag.current, point(event)));
+  }
+
+  function endDrag(event: PointerEvent<HTMLCanvasElement>, cancelled = false) {
+    if (drag.current?.pointer !== event.pointerId) return;
+    const start = drag.current;
+    drag.current = null;
+    setDraft(undefined);
+    if (cancelled || !image) return;
+    const end = point(event);
+    if (Math.abs(end.x - start.x) < 1 || Math.abs(end.y - start.y) < 1) return;
+    const area = redactionRect(image, areaBetween(start, end));
+    clearDownload();
+    setRectangles((previous) => [...previous, area]);
+    setMessage("Redaction added.");
+  }
+
+
   function add(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!image || rectangles.length >= 100) return;
+    if (!image || drag.current || rectangles.length >= 100) return;
     const data = new FormData(event.currentTarget);
     try {
       const area = redactionRect(image, {
@@ -76,7 +130,7 @@ export default function RedactImage() {
   }
 
   function exportImage() {
-    if (!canvas.current || !rectangles.length || busy) return;
+    if (!canvas.current || !rectangles.length || busy || drag.current || draft) return;
     clearDownload();
     setBusy(true);
     canvas.current.toBlob((blob) => {
@@ -87,7 +141,7 @@ export default function RedactImage() {
   }
 
   return (
-    <main className="shell py-12">
+    <ToolLayout tool="redact">
       <a href="/#tools" className="underline">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">Manual Image Redaction</h1>
       <p className="mt-4 max-w-prose">Cover sensitive pixels with opaque rectangles and export a new PNG. Processing stays on your device.</p>
@@ -96,8 +150,8 @@ export default function RedactImage() {
       {image && (
         <section className="mt-6">
           <h2 className="font-serif text-3xl">Preview</h2>
-          <p className="my-2">{image.width} × {image.height} pixels. Coordinates start at the top-left corner.</p>
-          <canvas ref={canvas} width={image.width} height={image.height} role="img" aria-label="Image preview with applied redactions" className="h-auto max-w-full border" />
+          <p className="my-2">{image.width} × {image.height} pixels. Drag to cover an area or enter coordinates below.</p>
+          <canvas ref={canvas} width={image.width} height={image.height} role="img" aria-label="Image preview with applied redactions" className="redaction-canvas" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={(event) => endDrag(event)} onPointerCancel={(event) => endDrag(event, true)} onLostPointerCapture={(event) => endDrag(event, true)} />
           <form onSubmit={add} className="mt-5 flex flex-wrap items-end gap-3">
             {(["x", "y", "width", "height"] as const).map((field) => (
               <label key={field} className="grid gap-1 capitalize">{field}
@@ -117,6 +171,6 @@ export default function RedactImage() {
       <p role="status" className="mt-5">{busy ? "Processing locally…" : message}</p>
       {download && <a href={download} download="reksa-redacted.png" className="inline-block underline">Download redacted PNG</a>}
       <p className="mt-7 max-w-prose">Review the full preview before sharing. Uncovered pixels remain visible. Animated PNGs are flattened to one frame.</p>
-    </main>
+    </ToolLayout>
   );
 }

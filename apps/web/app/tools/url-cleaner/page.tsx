@@ -1,5 +1,7 @@
 "use client";
 
+import ToolLayout from "../../tool-layout";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 type Cleaned = { line: number; url: string; removed: number };
@@ -69,7 +71,7 @@ export default function UrlCleaner() {
 
 
   return (
-    <main className="shell py-12">
+    <ToolLayout tool="url">
       <a className="underline" href="/#tools">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">URL Tracking Cleaner</h1>
       <p className="mt-4 max-w-prose">Remove known tracking parameters from up to 100 URLs. REKSA processes the list in your browser without opening the links.</p>
@@ -106,6 +108,6 @@ export default function UrlCleaner() {
         </section>
       )}
       <p className="mt-8 max-w-prose">Tracking in the hostname, path, or fragment is outside this tool’s scope. Changing query parameters can invalidate signed links.</p>
-    </main>
+    </ToolLayout>
   );
 }

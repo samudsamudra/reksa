@@ -1,5 +1,7 @@
 "use client";
 
+import ToolLayout from "../../tool-layout";
+
 import { useEffect, useRef, useState } from "react";
 
 type Report = { before: Uint32Array; after?: Uint32Array; output?: Uint8Array<ArrayBuffer> };
@@ -59,7 +61,7 @@ export default function JpegPrivacy() {
   }
 
   return (
-    <main className="shell py-12">
+    <ToolLayout tool="jpeg">
       <a href="/#tools" className="underline">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">JPEG Metadata Inspector &amp; Cleaner</h1>
       <p className="mt-4 max-w-prose">Inspect and remove supported metadata on your device. REKSA does not upload your file.</p>
@@ -90,6 +92,6 @@ export default function JpegPrivacy() {
         </section>
       )}
       <p className="mt-8 max-w-prose">Supports baseline, single-scan JPEGs. Cleaning preserves the compressed image and other segments, including color profiles. Progressive files, trailing data, and EXIF that could change displayed orientation are not supported for cleaning. The report does not inspect image pixels or all possible metadata.</p>
-    </main>
+    </ToolLayout>
   );
 }

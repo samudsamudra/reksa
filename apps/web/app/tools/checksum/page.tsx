@@ -1,5 +1,7 @@
 "use client";
 
+import ToolLayout from "../../tool-layout";
+
 import { useState, type FormEvent } from "react";
 
 const MAX_BYTES = 64 * 1024 * 1024;
@@ -39,7 +41,7 @@ export default function Checksum() {
   }
 
   return (
-    <main className="shell py-12">
+    <ToolLayout tool="checksum">
       <a href="/#tools" className="underline">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">SHA-256 File Checksum</h1>
       <p className="mt-4 max-w-prose">Calculate a checksum on your device and optionally compare it with one from a trusted source.</p>
@@ -53,6 +55,6 @@ export default function Checksum() {
       <p role="status" className="mt-6">{status}</p>
       {digest && <output aria-label="SHA-256 checksum" className="mt-3 block break-all font-mono">{digest}</output>}
       <p className="mt-7 max-w-prose">A match confirms the file corresponds to the supplied checksum. Check that the source is trustworthy before relying on it.</p>
-    </main>
+    </ToolLayout>
   );
 }

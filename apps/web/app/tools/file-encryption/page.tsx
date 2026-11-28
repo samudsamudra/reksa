@@ -1,5 +1,7 @@
 "use client";
 
+import ToolLayout from "../../tool-layout";
+
 import { useEffect, useState, type FormEvent } from "react";
 import { decryptFile, encryptFile, MAX_FILE_BYTES } from "./local-crypto.mjs";
 
@@ -57,7 +59,7 @@ export default function FileEncryption() {
   }
 
   return (
-    <main className="shell py-12">
+    <ToolLayout tool="encryption">
       <a className="underline" href="/#tools">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">Local File Encryption</h1>
       <p className="mt-4 max-w-prose">Encrypt or decrypt a file on this device. REKSA does not upload the file or recover forgotten passphrases.</p>
@@ -79,6 +81,6 @@ export default function FileEncryption() {
       <p role="status" className="mt-6">{busy ? "Processing locally…" : message}</p>
       {result && download && <a className="mt-3 inline-block underline" href={download} download={result.name}>Download result</a>}
       <p className="mt-7 max-w-prose">Original file names are not stored. The encrypted file size reveals the original byte length. Restore the file extension manually after decrypting.</p>
-    </main>
+    </ToolLayout>
   );
 }
