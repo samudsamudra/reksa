@@ -89,7 +89,7 @@ fn bearer(headers: &HeaderMap) -> Result<[u8; 32], StatusCode> {
         .ok_or(StatusCode::NOT_FOUND)
 }
 
-fn object_path(root: &Path, id: Uuid) -> PathBuf {
+pub(crate) fn object_path(root: &Path, id: Uuid) -> PathBuf {
     root.join(format!("{id}.rks"))
 }
 

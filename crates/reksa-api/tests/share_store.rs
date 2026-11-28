@@ -93,7 +93,8 @@ async fn concurrency_expiration_and_revocation() {
 
     let directory = std::env::temp_dir().join(format!("reksa-share-{}", registration.id));
     std::fs::create_dir(&directory).unwrap();
-    let result = exercise_routes(pool, &directory).await;
+    let result = exercise_routes(pool.clone(), &directory).await;
+    exercise_cleanup(&pool, &directory).await;
     std::fs::remove_dir_all(directory).unwrap();
     result.unwrap();
 }
@@ -174,4 +175,57 @@ async fn exercise_routes(pool: PgPool, directory: &std::path::Path) -> Result<()
         return Err("Revocation did not block a subsequent download".into());
     }
     Ok(())
+}
+
+async fn exercise_cleanup(pool: &PgPool, directory: &std::path::Path) {
+    use reksa_api::share_cleanup::{cleanup_expired, CleanupResult};
+
+    let expired = Uuid::from_u128(11);
+    let revoked = Uuid::from_u128(12);
+    let active = Uuid::from_u128(13);
+    let recently_revoked = Uuid::from_u128(14);
+    let blocked = Uuid::from_u128(15);
+    for id in [expired, revoked, active, recently_revoked, blocked] {
+        seed(pool, id, id == expired || id == blocked).await;
+        let path = directory.join(format!("{id}.rks"));
+        if id == blocked {
+            std::fs::create_dir(&path).unwrap();
+        } else {
+            std::fs::write(&path, b"synthetic ciphertext").unwrap();
+        }
+    }
+    sqlx::query("UPDATE shared_files SET revoked_at = now() - interval '10 minutes' WHERE id = $1")
+        .bind(revoked)
+        .execute(pool)
+        .await
+        .unwrap();
+    assert!(revoke(pool, recently_revoked, &[2; 32]).await.unwrap());
+
+    let result = cleanup_expired(pool, directory).await.unwrap();
+    assert!(result.removed >= 2);
+    assert_eq!(result.retry, 1);
+    for id in [expired, revoked, active, recently_revoked, blocked] {
+        let should_remain = ![expired, revoked].contains(&id);
+        let exists: bool =
+            sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM shared_files WHERE id = $1)")
+                .bind(id)
+                .fetch_one(pool)
+                .await
+                .unwrap();
+        assert_eq!(exists, should_remain);
+        assert_eq!(directory.join(format!("{id}.rks")).exists(), should_remain);
+    }
+
+    std::fs::remove_dir(directory.join(format!("{blocked}.rks"))).unwrap();
+    assert_eq!(
+        cleanup_expired(pool, directory).await.unwrap(),
+        CleanupResult {
+            removed: 1,
+            retry: 0
+        }
+    );
+    assert_eq!(
+        cleanup_expired(pool, directory).await.unwrap(),
+        CleanupResult::default()
+    );
 }

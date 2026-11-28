@@ -36,11 +36,25 @@ async fn run() -> Result<(), &'static str> {
             return Err("Local Share requires a loopback API address");
         }
         let pool = database.ok_or("Local Share requires a development PostgreSQL connection")?;
+        let root = tokio::fs::canonicalize(&root)
+            .await
+            .map_err(|_| "Local Share requires an existing private storage directory")?;
         app = app.merge(
-            reksa_api::share_routes::local_share_router(pool, std::path::Path::new(&root))
+            reksa_api::share_routes::local_share_router(pool.clone(), &root)
                 .await
                 .map_err(|_| "Local Share requires an existing private storage directory")?,
         );
+        tokio::spawn(async move {
+            let mut interval = tokio::time::interval(Duration::from_secs(60));
+            interval.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+            loop {
+                interval.tick().await;
+                match reksa_api::share_cleanup::cleanup_expired(&pool, &root).await {
+                    Ok(result) if result.retry == 0 => {}
+                    _ => eprintln!("Local Share cleanup will retry failed work"),
+                }
+            }
+        });
     }
 
     let listener = TcpListener::bind(address)
