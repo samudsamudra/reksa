@@ -50,6 +50,15 @@ pub async fn local_share_router(db: PgPool, root: &Path) -> std::io::Result<Rout
         .route("/v1/shares", post(upload))
         .route("/v1/shares/{id}/download", post(download))
         .route("/v1/shares/{id}", delete(revoke_share))
+        .layer(
+            tower_http::cors::CorsLayer::new()
+                .allow_origin([
+                    axum::http::HeaderValue::from_static("http://127.0.0.1:3000"),
+                    axum::http::HeaderValue::from_static("http://localhost:3000"),
+                ])
+                .allow_methods([axum::http::Method::POST, axum::http::Method::DELETE])
+                .allow_headers([header::CONTENT_TYPE, header::AUTHORIZATION]),
+        )
         .layer(middleware::from_fn(require_local_host))
         .with_state(ShareState {
             db,

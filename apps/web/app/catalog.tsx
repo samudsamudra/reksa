@@ -44,6 +44,9 @@ export default function ToolCatalog() {
               </li>
             )}
           </ul>
+          {group.name === "Share" && process.env.NEXT_PUBLIC_REKSA_LOCAL_SHARE === "1" && (
+            <Link href="/share" className="mt-3 inline-block font-semibold underline">Open local Share preview</Link>
+          )}
         </section>
       ))}
     </div>
