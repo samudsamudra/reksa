@@ -17,7 +17,7 @@ async fn run() -> Result<(), &'static str> {
         .parse()
         .map_err(|_| "APP_HOST or APP_PORT is invalid")?;
 
-    let _database = match env::var("DATABASE_URL") {
+    let database = match env::var("DATABASE_URL") {
         Ok(url) if !url.trim().is_empty() => Some(
             PgPoolOptions::new()
                 .max_connections(5)
@@ -30,10 +30,23 @@ async fn run() -> Result<(), &'static str> {
         Err(env::VarError::NotUnicode(_)) => return Err("DATABASE_URL is invalid"),
     };
 
+    let mut app = router();
+    if let Some(root) = env::var_os("REKSA_LOCAL_SHARE_DIR").filter(|root| !root.is_empty()) {
+        if !address.ip().is_loopback() {
+            return Err("Local Share requires a loopback API address");
+        }
+        let pool = database.ok_or("Local Share requires a development PostgreSQL connection")?;
+        app = app.merge(
+            reksa_api::share_routes::local_share_router(pool, std::path::Path::new(&root))
+                .await
+                .map_err(|_| "Local Share requires an existing private storage directory")?,
+        );
+    }
+
     let listener = TcpListener::bind(address)
         .await
         .map_err(|_| "Could not bind the API listener")?;
-    axum::serve(listener, router())
+    axum::serve(listener, app)
         .with_graceful_shutdown(async {
             let _ = tokio::signal::ctrl_c().await;
         })

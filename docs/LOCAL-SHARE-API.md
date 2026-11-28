@@ -1,0 +1,11 @@
+# Local Secure Share API
+
+This development adapter is opt-in and requires an API bound to a loopback address. Create a dedicated, private, existing directory and set `REKSA_LOCAL_SHARE_DIR` to its path. Set the API process's `DATABASE_URL` to a development PostgreSQL database with the share migration applied. Keep the storage directory outside the web root and accessible only to the API service. Local clients must use a loopback Host header.
+
+- `POST /v1/shares` accepts `application/octet-stream` containing the REKSA encrypted envelope and returns a share ID and separate access and revocation tokens.
+- `POST /v1/shares/{id}/download` accepts the access token as an Authorization bearer value and reserves a download before returning ciphertext.
+- `DELETE /v1/shares/{id}` accepts the revocation token as an Authorization bearer value.
+
+The local adapter sets a one-hour expiry and three download reservations per share. It checks upload size and envelope shape. Only the browser can authenticate and decrypt the contents. A failed stream may consume a reservation.
+
+This adapter has no bulk storage quota, automatic file deletion, or cloud storage. The loopback restriction is for development. Do not publish it or expose it through a reverse proxy. Expired, revoked, and interrupted uploads can leave blobs on disk. Remove test storage after stopping the API and discarding its development database.

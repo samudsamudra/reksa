@@ -90,4 +90,88 @@ async fn concurrency_expiration_and_revocation() {
         .unwrap()
         .unwrap();
     assert_eq!(download.storage_key, storage_key);
+
+    let directory = std::env::temp_dir().join(format!("reksa-share-{}", registration.id));
+    std::fs::create_dir(&directory).unwrap();
+    let result = exercise_routes(pool, &directory).await;
+    std::fs::remove_dir_all(directory).unwrap();
+    result.unwrap();
+}
+
+async fn exercise_routes(pool: PgPool, directory: &std::path::Path) -> Result<(), String> {
+    use axum::{
+        body::{to_bytes, Body},
+        http::{header, Request, StatusCode},
+    };
+    use reksa_api::share_routes::local_share_router;
+    use tower::ServiceExt;
+
+    let app = local_share_router(pool, directory)
+        .await
+        .map_err(|error| error.to_string())?;
+    let mut ciphertext = b"RKSASH01".to_vec();
+    ciphertext.extend_from_slice(&[3; 28]);
+    let upload = |host| {
+        Request::post("/v1/shares")
+            .header(header::HOST, host)
+            .header(header::CONTENT_TYPE, "application/octet-stream")
+            .body(Body::from(ciphertext.clone()))
+            .unwrap()
+    };
+    let blocked = app
+        .clone()
+        .oneshot(upload("external.example"))
+        .await
+        .unwrap();
+    if blocked.status() != StatusCode::FORBIDDEN {
+        return Err(format!(
+            "Unexpected nonlocal response: {}",
+            blocked.status()
+        ));
+    }
+    let response = app.clone().oneshot(upload("localhost:8080")).await.unwrap();
+    if response.status() != StatusCode::CREATED {
+        return Err(format!("Unexpected upload response: {}", response.status()));
+    }
+    let bytes = to_bytes(response.into_body(), 4096)
+        .await
+        .map_err(|error| error.to_string())?;
+    let response: serde_json::Value =
+        serde_json::from_slice(&bytes).map_err(|error| error.to_string())?;
+    let id = response["id"].as_str().ok_or("Missing share ID")?;
+    let access = response["accessToken"]
+        .as_str()
+        .ok_or("Missing access token")?;
+    let revoke = response["revokeToken"]
+        .as_str()
+        .ok_or("Missing revoke token")?;
+    let download = || {
+        Request::post(format!("/v1/shares/{id}/download"))
+            .header(header::HOST, "localhost:8080")
+            .header(header::AUTHORIZATION, format!("Bearer {access}"))
+            .body(Body::empty())
+            .unwrap()
+    };
+    let response = app.clone().oneshot(download()).await.unwrap();
+    if response.status() != StatusCode::OK
+        || response
+            .headers()
+            .get(header::CACHE_CONTROL)
+            .and_then(|value| value.to_str().ok())
+            != Some("no-store")
+        || to_bytes(response.into_body(), 4096).await.unwrap().as_ref() != ciphertext
+    {
+        return Err("Downloaded ciphertext or response metadata differed".into());
+    }
+    let request = Request::delete(format!("/v1/shares/{id}"))
+        .header(header::HOST, "localhost:8080")
+        .header(header::AUTHORIZATION, format!("Bearer {revoke}"))
+        .body(Body::empty())
+        .unwrap();
+    if app.clone().oneshot(request).await.unwrap().status() != StatusCode::NO_CONTENT
+        || app.oneshot(download()).await.unwrap().status() != StatusCode::NOT_FOUND
+    {
+        return Err("Revocation did not block a subsequent download".into());
+    }
+    Ok(())
 }
