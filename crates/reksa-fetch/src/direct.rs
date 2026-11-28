@@ -46,35 +46,44 @@ impl DirectDownloader {
         if request.transport() != Transport::Direct {
             return Err(DirectError::UnavailableTransport);
         }
-        let response = self
-            .client
-            .get(request.destination().clone())
-            .send()
-            .await
-            .map_err(|_| DirectError::Connection)?;
-        let status = response.status();
-        if status.is_redirection() {
-            return Err(DirectError::Redirect);
-        }
-        if status != StatusCode::OK {
-            return Err(DirectError::UnexpectedStatus(status.as_u16()));
-        }
-        if response
-            .content_length()
-            .is_some_and(|size| size > max_bytes)
-        {
-            return Err(DirectError::Transfer(DownloadError::SizeLimitExceeded));
-        }
-
-        let source = StreamReader::new(
-            response
-                .bytes_stream()
-                .map_err(|_| io::Error::other("HTTPS response stream failed")),
-        );
-        copy_bounded(source, sink, max_bytes, expected_sha256)
-            .await
-            .map_err(DirectError::Transfer)
+        download_https(&self.client, request, sink, max_bytes, expected_sha256).await
     }
+}
+
+pub(crate) async fn download_https(
+    client: &Client,
+    request: &DownloadRequest,
+    sink: impl AsyncWrite + Unpin,
+    max_bytes: u64,
+    expected_sha256: Option<[u8; 32]>,
+) -> Result<IntegrityReport, DirectError> {
+    let response = client
+        .get(request.destination().clone())
+        .send()
+        .await
+        .map_err(|_| DirectError::Connection)?;
+    let status = response.status();
+    if status.is_redirection() {
+        return Err(DirectError::Redirect);
+    }
+    if status != StatusCode::OK {
+        return Err(DirectError::UnexpectedStatus(status.as_u16()));
+    }
+    if response
+        .content_length()
+        .is_some_and(|size| size > max_bytes)
+    {
+        return Err(DirectError::Transfer(DownloadError::SizeLimitExceeded));
+    }
+
+    let source = StreamReader::new(
+        response
+            .bytes_stream()
+            .map_err(|_| io::Error::other("HTTPS response stream failed")),
+    );
+    copy_bounded(source, sink, max_bytes, expected_sha256)
+        .await
+        .map_err(DirectError::Transfer)
 }
 
 #[cfg(test)]

@@ -171,3 +171,4 @@ mod tests {
 }
 
 pub mod direct;
+pub mod tor;

@@ -11,6 +11,6 @@ The new native `reksa-fetch` crate validates HTTPS request syntax, retains the r
 - Arti is a candidate for native transport. Its client supplies a Tor stream. The HTTP and TLS layers must use that stream for all traffic without invoking the operating system resolver for the destination or substituting a direct connector. Test this with controlled infrastructure before enabling a mode.
 - Server-side Tor also exposes the user's IP and requested URL to the REKSA backend. Native Tor avoids that central trust boundary.
 
-Relay and Tor adapters, Arti bootstrap, and live IP or DNS privacy measurements are pending. The Direct adapter rejects those modes before making a request. The engine's unit tests use in-memory sources and sinks. Run `cargo test -p reksa-fetch` to verify the current scope.
+The experimental [native Tor transport](TOR-INTEGRATION.md) uses a separately managed Arti SOCKS listener. Relay, embedded Arti, and live IP or DNS privacy measurements are pending. The Direct adapter rejects those modes before making a request. The engine's unit tests use in-memory sources and sinks. Run `cargo test -p reksa-fetch` to verify the current scope.
 
 For the opt-in external HTTPS smoke test, run cargo test -p reksa-fetch downloads_public_https_file_with_integrity_report -- --ignored. The smoke test fetches the public REKSA README without saving it to disk.
