@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import ToolLayout from "../../tool-layout";
 
-type Report = { fields: { name: string; value: string }[]; truncated: boolean };
+type Report = { fields: { name: string; value: string }[]; truncated: boolean; exifStatus: string; profile: { format: string; size: number; sha256: string; header: string } };
 
 export default function ExifInspector() {
   const worker = useRef<Worker | null>(null);
@@ -21,7 +21,7 @@ export default function ExifInspector() {
       return;
     }
     setBusy(true);
-    setStatus("Reading EXIF locally…");
+    setStatus("Inspecting file locally…");
     function finish(message: string) {
       worker.current?.terminate();
       worker.current = null;
@@ -36,7 +36,7 @@ export default function ExifInspector() {
         if ("error" in data) finish(data.error);
         else {
           setReport(data);
-          finish(data.fields.length ? "EXIF report ready." : "No EXIF found.");
+          finish(data.exifStatus === "found" ? "File profile and EXIF ready." : data.exifStatus === "not-found" ? "File profile ready. No readable EXIF was found." : "File profile ready. EXIF could not be read for this file.");
         }
       };
       active.onerror = () => finish("Could not start local EXIF inspection.");
@@ -49,18 +49,29 @@ export default function ExifInspector() {
   return (
     <ToolLayout tool="exif">
       <a href="/#tools" className="underline">Back to tools</a>
-      <h1 className="mt-6 font-serif text-5xl">EXIF Inspector</h1>
-      <p className="mt-4 max-w-prose">Read EXIF fields and values from supported JPEG, TIFF, PNG, WebP, HEIF, and AVIF files.</p>
+      <h1 className="mt-6 font-serif text-5xl">File and EXIF Inspector</h1>
+      <p className="mt-4 max-w-prose">Inspect any file up to 16 MiB using its bytes. Read embedded EXIF from supported JPEG, TIFF, PNG, WebP, HEIF, and AVIF files.</p>
       <div className="mt-7 grid max-w-xl gap-3">
-        <label htmlFor="exif-file" className="font-semibold">Image file (up to 16 MiB)</label>
+        <label htmlFor="exif-file" className="font-semibold">File (up to 16 MiB)</label>
         <input id="exif-file" type="file" disabled={busy} className="max-w-full border p-3" onChange={(event) => {
           setFile(event.target.files?.[0]);
           setReport(undefined);
           setStatus("");
         }} />
-        <button type="button" onClick={inspect} disabled={!file || busy} className="cta justify-self-start px-5 py-3 disabled:opacity-60">Read EXIF</button>
+        <button type="button" onClick={inspect} disabled={!file || busy} className="cta justify-self-start px-5 py-3 disabled:opacity-60">Inspect file</button>
       </div>
       <p role="status" className="mt-5">{status}</p>
+      {report && (
+        <section className="mt-5 rounded-xl border border-[var(--warm-taupe)] p-4" aria-labelledby="file-profile">
+          <h2 id="file-profile" className="font-serif text-2xl">File profile</h2>
+          <dl className="mt-3 grid gap-2">
+            <div><dt className="font-semibold">Detected signature</dt><dd>{report.profile.format}</dd></div>
+            <div><dt className="font-semibold">Size</dt><dd>{report.profile.size.toLocaleString()} bytes</dd></div>
+            <div><dt className="font-semibold">SHA-256</dt><dd className="break-all font-mono text-sm">{report.profile.sha256}</dd></div>
+            <div><dt className="font-semibold">First 32 bytes</dt><dd className="font-mono text-sm">{report.profile.header || "Empty"}</dd></div>
+          </dl>
+        </section>
+      )}
       {!!report?.fields.length && (
         <section className="mt-5" aria-label="EXIF fields">
           <dl className="divide-y divide-[var(--latte-sand)]">
@@ -74,7 +85,7 @@ export default function ExifInspector() {
           {report.truncated && <p className="mt-3">Showing the first 200 fields.</p>}
         </section>
       )}
-      <p className="mt-7 max-w-prose">This report covers EXIF. It does not inspect every metadata type or change the original file.</p>
+      <p className="mt-7 max-w-prose">A signature is a clue, not a format or safety guarantee. Archives are not opened, files are never executed, and the report does not cover every metadata type.</p>
     </ToolLayout>
   );
 }

@@ -15,8 +15,8 @@ const guides = {
     id: ["Hapus parameter pelacakan yang dikenal dari tautan sebelum membagikannya.", "Tempel maksimal 100 URL HTTP atau HTTPS, satu per baris. Tinjau baris yang dilewati, lalu salin atau unduh hasilnya.", "Browser tidak membuka tautan saat membersihkan. Sebagian pelacakan mungkin tersisa dan tautan bertanda tangan bisa berhenti berfungsi."],
   },
   exif: {
-    en: ["Read embedded EXIF fields and values in supported image files.", "Choose a photo and select Read EXIF. Check fields such as location, capture time, and camera information.", "The file stays in this browser. The report covers EXIF and can contain private values."],
-    id: ["Baca kolom dan nilai EXIF yang tertanam dalam gambar yang didukung.", "Pilih foto lalu baca EXIF. Periksa kolom seperti lokasi, waktu pengambilan, dan informasi kamera.", "File tetap di browser. Laporan mencakup EXIF dan bisa memuat informasi pribadi."],
+    en: ["Identify file signatures, inspect header bytes, and read EXIF where supported.", "Choose any file up to 16 MiB and select Inspect file. Compare the SHA-256 hash or review available EXIF values.", "The file stays in this browser. Signatures can be misleading, and the report can contain private values."],
+    id: ["Kenali signature file, periksa byte awal, dan baca EXIF jika formatnya didukung.", "Pilih file maksimal 16 MiB lalu jalankan pemeriksaan. Bandingkan hash SHA-256 atau tinjau nilai EXIF yang tersedia.", "File tetap di browser. Signature bisa keliru dan laporan bisa memuat informasi pribadi."],
   },
   jpeg: {
     en: ["Inspect JPEG metadata such as EXIF and locate possible GPS information before sharing a photo.", "Choose a supported JPEG and inspect it first, or clean it and review the before-and-after counts before downloading.", "The file stays on your device. Only recognized metadata in supported JPEGs is cleaned; identifying pixels remain visible."],
@@ -25,6 +25,10 @@ const guides = {
   encryption: {
     en: ["Protect a file with a passphrase or restore a file encrypted with REKSA.", "Choose Encrypt or Decrypt, select a file, enter the passphrase, and download the result.", "Files and passphrases stay on your device. REKSA cannot recover a forgotten passphrase."],
     id: ["Lindungi file dengan frasa sandi atau pulihkan file yang dienkripsi dengan REKSA.", "Pilih enkripsi atau dekripsi, pilih file, masukkan frasa sandi, lalu unduh hasilnya.", "File dan frasa sandi tetap di perangkatmu. REKSA tidak bisa memulihkan frasa sandi yang lupa."],
+  },
+  download: {
+    en: ["Open a public download link without sending the REKSA page as a referrer.", "Paste a link, review its destination, and open it in a separate tab.", "The browser connects directly. The destination may see your IP and receive its own cookies."],
+    id: ["Buka tautan unduhan tanpa mengirim alamat halaman REKSA sebagai referrer.", "Tempel tautan, periksa tujuan, lalu buka di tab terpisah.", "Browser terhubung langsung. Situs tujuan bisa melihat IP dan menerima cookie miliknya."],
   },
   checksum: {
     en: ["Calculate a SHA-256 fingerprint and compare it with a value published by a trusted source.", "Choose a file. To verify it, paste the expected 64-character checksum before calculating.", "The file is read locally. A matching checksum is only as trustworthy as the source that provided it."],

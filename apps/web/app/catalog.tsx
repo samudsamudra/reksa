@@ -5,7 +5,7 @@ const groups = [
     name: "Protect",
     tools: [
       { href: "/tools/url-cleaner", name: "URL Tracking Cleaner", detail: "Clean tracking parameters from up to 100 URLs at once." },
-      { href: "/tools/exif", name: "EXIF Inspector", detail: "Read EXIF fields and values across supported image formats." },
+      { href: "/tools/exif", name: "File and EXIF Inspector", detail: "Read file signatures, SHA-256 hashes, and supported EXIF." },
       { href: "/tools/jpeg-privacy", name: "JPEG Metadata Inspector & Cleaner", detail: "Inspect JPEG metadata and remove supported segments." },
       { href: "/tools/file-encryption", name: "Local File Encryption", detail: "Encrypt and decrypt files with a passphrase." },
       { href: "/tools/secret-scanner", name: "Secret Scanner", detail: "Flag likely credentials and private key headers in text files." },
@@ -14,7 +14,7 @@ const groups = [
   },
   {
     name: "Download",
-    tools: [{ href: "/tools/checksum", name: "SHA-256 File Checksum", detail: "Verify a file against a checksum from a trusted source." }],
+    tools: [{ href: "/tools/download-link", name: "Private Download Link", detail: "Review and open a link without a referrer.", processing: "Direct browser connection" }, { href: "/tools/checksum", name: "SHA-256 File Checksum", detail: "Verify a file against a checksum from a trusted source." }],
     planned: { name: "Download Relay", processing: "Network-assisted", detail: "Retrieve public files through a controlled relay." },
   },
   {
@@ -33,7 +33,7 @@ export default function ToolCatalog() {
           <ul className="mt-2">
             {group.tools.map((tool) => (
               <li key={tool.href} className="catalog-item">
-                <p className="eyebrow">Local processing</p>
+                <p className="eyebrow">{"processing" in tool ? tool.processing : "Local processing"}</p>
                 <Link href={tool.href} className="catalog-link">{tool.name}</Link>
                 <p className="catalog-detail">{tool.detail}</p>
               </li>
