@@ -14,6 +14,10 @@ const guides = {
     en: ["Remove known tracking parameters from links before you share them.", "Paste up to 100 HTTP or HTTPS URLs, one per line. Review skipped lines, then copy or download the results.", "The browser never visits the links during cleaning. Some tracking can remain, and signed links may stop working."],
     id: ["Hapus parameter pelacakan yang dikenal dari tautan sebelum membagikannya.", "Tempel maksimal 100 URL HTTP atau HTTPS, satu per baris. Tinjau baris yang dilewati, lalu salin atau unduh hasilnya.", "Browser tidak membuka tautan saat membersihkan. Sebagian pelacakan mungkin tersisa dan tautan bertanda tangan bisa berhenti berfungsi."],
   },
+  exif: {
+    en: ["Read embedded EXIF fields and values in supported image files.", "Choose a photo and select Read EXIF. Check fields such as location, capture time, and camera information.", "The file stays in this browser. The report covers EXIF and can contain private values."],
+    id: ["Baca kolom dan nilai EXIF yang tertanam dalam gambar yang didukung.", "Pilih foto lalu baca EXIF. Periksa kolom seperti lokasi, waktu pengambilan, dan informasi kamera.", "File tetap di browser. Laporan mencakup EXIF dan bisa memuat informasi pribadi."],
+  },
   jpeg: {
     en: ["Inspect JPEG metadata such as EXIF and locate possible GPS information before sharing a photo.", "Choose a supported JPEG and inspect it first, or clean it and review the before-and-after counts before downloading.", "The file stays on your device. Only recognized metadata in supported JPEGs is cleaned; identifying pixels remain visible."],
     id: ["Periksa metadata JPEG seperti EXIF dan cari kemungkinan informasi GPS sebelum membagikan foto.", "Pilih JPEG yang didukung untuk diperiksa atau dibersihkan. Bandingkan jumlah metadata sebelum dan sesudah, lalu unduh salinannya.", "File tetap di perangkatmu. Hanya metadata yang dikenali pada JPEG yang didukung yang dibersihkan. Detail yang terlihat di foto tetap ada."],

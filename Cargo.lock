@@ -1062,6 +1062,7 @@ dependencies = [
 name = "reksa-wasm"
 version = "0.1.0"
 dependencies = [
+ "kamadak-exif",
  "reksa-core",
  "wasm-bindgen",
 ]

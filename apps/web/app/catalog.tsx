@@ -5,6 +5,7 @@ const groups = [
     name: "Protect",
     tools: [
       { href: "/tools/url-cleaner", name: "URL Tracking Cleaner", detail: "Clean tracking parameters from up to 100 URLs at once." },
+      { href: "/tools/exif", name: "EXIF Inspector", detail: "Read EXIF fields and values across supported image formats." },
       { href: "/tools/jpeg-privacy", name: "JPEG Metadata Inspector & Cleaner", detail: "Inspect JPEG metadata and remove supported segments." },
       { href: "/tools/file-encryption", name: "Local File Encryption", detail: "Encrypt and decrypt files with a passphrase." },
       { href: "/tools/secret-scanner", name: "Secret Scanner", detail: "Flag likely credentials and private key headers in text files." },

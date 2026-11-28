@@ -9,3 +9,4 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 reksa-core = { path = "../reksa-core" }
 wasm-bindgen = "0.2"
+kamadak-exif = "0.6"
