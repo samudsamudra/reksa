@@ -24,23 +24,23 @@ const groups = [
 
 export default function ToolCatalog() {
   return (
-    <div className="mt-8 grid items-start gap-5 md:grid-cols-3">
+    <div className="catalog-grid">
       {groups.map((group) => (
-        <section key={group.name} className="tool p-5">
-          <h3 className="font-serif text-3xl">{group.name}</h3>
-          <ul className="mt-4 grid gap-5">
+        <section key={group.name} className="catalog-panel">
+          <h3>{group.name}</h3>
+          <ul className="mt-2">
             {group.tools.map((tool) => (
-              <li key={tool.href}>
+              <li key={tool.href} className="catalog-item">
                 <p className="eyebrow">Local processing</p>
-                <Link href={tool.href} className="font-semibold underline underline-offset-4">{tool.name}</Link>
-                <p className="mt-1 text-sm">{tool.detail}</p>
+                <Link href={tool.href} className="catalog-link">{tool.name}<span aria-hidden="true">↗</span></Link>
+                <p className="catalog-detail">{tool.detail}</p>
               </li>
             ))}
             {group.planned && (
-              <li>
+              <li className="catalog-item">
                 <p className="eyebrow">{group.planned.processing} · Planned</p>
                 <p className="font-semibold">{group.planned.name}</p>
-                <p className="mt-1 text-sm">{group.planned.detail}</p>
+                <p className="catalog-detail">{group.planned.detail}</p>
               </li>
             )}
           </ul>

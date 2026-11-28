@@ -26,6 +26,18 @@ export default function SharePage() {
     }
   }
 
+  async function copyLink() {
+    if (!share) return;
+    try {
+      await navigator.clipboard.writeText(share.link);
+      setStatus("Share link copied. It contains the decryption key.");
+    } catch {
+      document.getElementById("share-link")?.focus();
+      setStatus("Clipboard unavailable. Select and copy the link manually.");
+    }
+  }
+
+
   async function revoke() {
     if (!share || busy) return;
     setBusy(true);
@@ -57,6 +69,7 @@ export default function SharePage() {
             <section className="mt-4 grid max-w-xl gap-3">
               <label htmlFor="share-link">Share link</label>
               <textarea id="share-link" readOnly rows={3} value={share.link} className="border p-3" />
+              <button type="button" onClick={copyLink} disabled={busy} className="cta justify-self-start px-5 py-3">Copy share link</button>
               <p>Expires after {share.expiresInSeconds / 60} minutes and allows {share.maxDownloads} download attempts. Keep the entire link private.</p>
               <p>Keep this page open to revoke access. Recipients can keep any file they already downloaded.</p>
               <button disabled={busy} onClick={revoke} className="cta justify-self-start px-5 py-3">Revoke share</button>
