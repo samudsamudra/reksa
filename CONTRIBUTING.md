@@ -14,3 +14,5 @@ npm --prefix apps/web run build
 ```
 
 Use Conventional Commits. Avoid real credentials or private data in code, tests, logs, and issues. Follow the [security policy](SECURITY.md) for potential vulnerabilities.
+
+For the optional redaction browser test, make playwright-core available to Node, run the production web server on port 3417, set REKSA_BROWSER to a Chromium executable, then run node apps/web/tests/browser-redaction.cjs.
