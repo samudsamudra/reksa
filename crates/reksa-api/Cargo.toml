@@ -4,6 +4,9 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+base64 = "0.22"
+getrandom = "0.2"
+sha2 = "0.10"
 axum = "0.8"
 sqlx = { version = "0.8", default-features = false, features = ["postgres", "runtime-tokio", "tls-rustls-ring-webpki", "uuid"] }
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal"] }
