@@ -73,3 +73,6 @@ mod tests {
         assert_eq!(to_bytes(response.into_body(), 16).await.unwrap(), "ok");
     }
 }
+
+#[cfg(test)]
+mod routing_tests;
