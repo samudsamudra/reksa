@@ -18,6 +18,8 @@ export default function Home() {
           <a href="#home">Home</a>
           <a href="#tools">Tools</a>
           <a href="#about">About</a>
+          <a href="https://github.com/samudsamudra/reksa/tree/main/docs">Documentation</a>
+          <a href="https://github.com/samudsamudra/reksa">GitHub</a>
         </nav>
       </header>
       <section className="hero">
