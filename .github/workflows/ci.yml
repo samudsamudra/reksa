@@ -10,6 +10,20 @@ permissions:
 jobs:
   rust:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: reksa_test
+          POSTGRES_PASSWORD: disposable-ci-only
+          POSTGRES_DB: reksa_test
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U reksa_test -d reksa_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - run: rustup update stable
@@ -17,6 +31,9 @@ jobs:
       - run: cargo +stable fmt --all -- --check
       - run: cargo +stable clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo +stable test --workspace --locked
+      - run: cargo +stable test --locked -p reksa-api --test share_store -- --ignored
+        env:
+          REKSA_TEST_DATABASE_URL: postgresql://reksa_test:disposable-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/reksa_test
       - run: cargo +stable build --workspace --locked
       - run: rustup target add wasm32-unknown-unknown --toolchain stable
       - run: cargo +stable build -p reksa-wasm --target wasm32-unknown-unknown --locked

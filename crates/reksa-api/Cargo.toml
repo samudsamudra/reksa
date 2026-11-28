@@ -5,8 +5,10 @@ edition = "2021"
 
 [dependencies]
 axum = "0.8"
-sqlx = { version = "0.8", default-features = false, features = ["postgres", "runtime-tokio", "tls-rustls-ring-webpki"] }
+sqlx = { version = "0.8", default-features = false, features = ["postgres", "runtime-tokio", "tls-rustls-ring-webpki", "uuid"] }
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal"] }
+
+uuid = "1"
 
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }
