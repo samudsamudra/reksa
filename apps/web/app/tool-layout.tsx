@@ -27,8 +27,8 @@ const guides = {
     id: ["Lindungi file dengan frasa sandi atau pulihkan file yang dienkripsi dengan REKSA.", "Pilih enkripsi atau dekripsi, pilih file, masukkan frasa sandi, lalu unduh hasilnya.", "File dan frasa sandi tetap di perangkatmu. REKSA tidak bisa memulihkan frasa sandi yang lupa."],
   },
   download: {
-    en: ["Open a public download link without sending the REKSA page as a referrer.", "Paste a link, review its destination, and open it in a separate tab.", "The browser connects directly. The destination may see your IP and receive its own cookies."],
-    id: ["Buka tautan unduhan tanpa mengirim alamat halaman REKSA sebagai referrer.", "Tempel tautan, periksa tujuan, lalu buka di tab terpisah.", "Browser terhubung langsung. Situs tujuan bisa melihat IP dan menerima cookie miliknya."],
+    en: ["Open a public download link without sending the REKSA page as a referrer.", "Paste a direct HTTPS link, review the host, then download and save the file.", "The download omits cookies and referrer. The host still sees your IP. Opening a separate tab may send cookies."],
+    id: ["Buka tautan unduhan tanpa mengirim alamat halaman REKSA sebagai referrer.", "Tempel tautan HTTPS langsung, periksa tujuan, lalu unduh dan simpan file.", "Unduhan tidak mengirim cookie atau referrer. Situs tujuan tetap melihat IP. Membuka tab baru bisa mengirim cookie."],
   },
   checksum: {
     en: ["Calculate a SHA-256 fingerprint and compare it with a value published by a trusted source.", "Choose a file. To verify it, paste the expected 64-character checksum before calculating.", "The file is read locally. A matching checksum is only as trustworthy as the source that provided it."],
