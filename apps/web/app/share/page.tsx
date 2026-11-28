@@ -54,7 +54,7 @@ export default function SharePage() {
 
   return (
     <main className="shell py-12">
-      <a href="/#tools" className="underline">← Tools</a>
+      <a href="/#tools" className="underline">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">Secure Share</h1>
       {enabled ? (
         <>

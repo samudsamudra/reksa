@@ -58,7 +58,7 @@ export default function FileEncryption() {
 
   return (
     <main className="shell py-12">
-      <a className="underline" href="/#tools">← Tools</a>
+      <a className="underline" href="/#tools">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">Local File Encryption</h1>
       <p className="mt-4 max-w-prose">Encrypt or decrypt a file on this device. REKSA does not upload the file or recover forgotten passphrases.</p>
       <form className="mt-8 grid max-w-xl gap-4" onSubmit={submit}>

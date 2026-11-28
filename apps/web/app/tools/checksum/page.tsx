@@ -40,7 +40,7 @@ export default function Checksum() {
 
   return (
     <main className="shell py-12">
-      <a href="/#tools" className="underline">← Tools</a>
+      <a href="/#tools" className="underline">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">SHA-256 File Checksum</h1>
       <p className="mt-4 max-w-prose">Calculate a checksum on your device and optionally compare it with one from a trusted source.</p>
       <form onSubmit={calculate} className="mt-8 grid max-w-xl gap-4">

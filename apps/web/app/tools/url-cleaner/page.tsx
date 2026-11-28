@@ -38,7 +38,7 @@ export default function UrlCleaner() {
 
   return (
     <main className="shell py-12">
-      <a className="underline" href="/#tools">← Tools</a>
+      <a className="underline" href="/#tools">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">URL Tracking Cleaner</h1>
       <p className="mt-4 max-w-prose">Remove known tracking parameters. The URL stays in your browser and REKSA does not visit it.</p>
       <form className="mt-8 grid max-w-2xl gap-3" onSubmit={clean}>

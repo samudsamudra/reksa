@@ -88,7 +88,7 @@ export default function RedactImage() {
 
   return (
     <main className="shell py-12">
-      <a href="/#tools" className="underline">← Tools</a>
+      <a href="/#tools" className="underline">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">Manual Image Redaction</h1>
       <p className="mt-4 max-w-prose">Cover sensitive pixels with opaque rectangles and export a new PNG. Processing stays on your device.</p>
       <label htmlFor="png" className="mt-7 block font-semibold">PNG image (up to 16 MiB)</label>

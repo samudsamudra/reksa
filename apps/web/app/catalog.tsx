@@ -32,7 +32,7 @@ export default function ToolCatalog() {
             {group.tools.map((tool) => (
               <li key={tool.href} className="catalog-item">
                 <p className="eyebrow">Local processing</p>
-                <Link href={tool.href} className="catalog-link">{tool.name}<span aria-hidden="true">↗</span></Link>
+                <Link href={tool.href} className="catalog-link">{tool.name}</Link>
                 <p className="catalog-detail">{tool.detail}</p>
               </li>
             ))}

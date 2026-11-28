@@ -60,7 +60,7 @@ export default function JpegPrivacy() {
 
   return (
     <main className="shell py-12">
-      <a href="/#tools" className="underline">← Tools</a>
+      <a href="/#tools" className="underline">Back to tools</a>
       <h1 className="mt-6 font-serif text-5xl">JPEG Metadata Inspector &amp; Cleaner</h1>
       <p className="mt-4 max-w-prose">Inspect and remove supported metadata on your device. REKSA does not upload your file.</p>
       <div className="mt-8 grid max-w-xl gap-4">
@@ -81,7 +81,7 @@ export default function JpegPrivacy() {
         <section className="mt-5" aria-labelledby="report-title">
           <h2 id="report-title" className="font-serif text-3xl">Privacy report</h2>
           <ul className="mt-3 list-disc pl-5">
-            {labels.map((label, index) => <li key={label}>{label}: {report.before[index]}{report.after ? ` → ${report.after[index]}` : ""}</li>)}
+            {labels.map((label, index) => <li key={label}>{label}: {report.before[index]}{report.after ? ` to ${report.after[index]}` : ""}</li>)}
             <li>EXIF GPS fields: {report.before[4] ? "Detected in the original" : "None detected"}</li>
             {!!report.before[5] && <li>This file has a non-default EXIF orientation.</li>}
             {!!report.before[6] && <li>Some EXIF could not be parsed, so GPS detection is incomplete.</li>}

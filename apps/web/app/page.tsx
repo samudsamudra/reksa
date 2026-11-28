@@ -16,7 +16,7 @@ export default function Home() {
             <a href="#tools">Tools</a>
             <a href="#about">About</a>
             <a href="https://github.com/samudsamudra/reksa/tree/main/docs">Docs</a>
-            <a className="repo-link" href="https://github.com/samudsamudra/reksa">GitHub <span aria-hidden="true">↗</span></a>
+            <a className="repo-link" href="https://github.com/samudsamudra/reksa">GitHub</a>
           </nav>
         </div>
       </header>
@@ -27,7 +27,7 @@ export default function Home() {
               <p className="eyebrow hero-kicker">Open source privacy tools</p>
               <h1>Privacy is a right,<br className="hidden lg:block" /> <em>not a privilege.</em></h1>
               <p className="hero-summary">Clean links, remove sensitive metadata, and protect your files right in your browser.</p>
-              <a className="cta hero-action" href="#tools">Get Started <span aria-hidden="true">↘</span></a>
+              <a className="cta hero-action" href="#tools">Get Started</a>
             </div>
             <div className="art" aria-hidden="true">
               <span className="art-detail art-detail-top" />
@@ -48,14 +48,14 @@ export default function Home() {
             <h2>Privacy starts<br /> on your device.</h2>
             <div>
               <p>REKSA’s local tools keep the files and links you enter in your browser. You can use them without an account.</p>
-              <a href="https://github.com/samudsamudra/reksa/blob/main/docs/PRIVACY-MODEL.md">Read the privacy model <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/samudsamudra/reksa/blob/main/docs/PRIVACY-MODEL.md">Read the privacy model</a>
             </div>
           </div>
         </section>
       </main>
       <footer className="shell site-footer">
         <span className="font-serif text-xl tracking-widest">REKSA</span>
-        <a href="https://github.com/samudsamudra/reksa">Open source on GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/samudsamudra/reksa">Open source on GitHub</a>
       </footer>
     </>
   );
