@@ -1059,6 +1059,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "reksa-fetch"
+version = "0.1.0"
+dependencies = [
+ "sha2",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "reksa-wasm"
 version = "0.1.0"
 dependencies = [

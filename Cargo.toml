@@ -1,3 +1,3 @@
 [workspace]
-members = ["crates/reksa-api", "crates/reksa-core", "crates/reksa-wasm"]
+members = ["crates/reksa-api", "crates/reksa-core", "crates/reksa-wasm", "crates/reksa-fetch"]
 resolver = "2"

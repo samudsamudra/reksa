@@ -1,0 +1,12 @@
+[package]
+name = "reksa-fetch"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sha2 = "0.10"
+tokio = { version = "1", features = ["io-util"] }
+url = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
