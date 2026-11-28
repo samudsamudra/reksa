@@ -17,3 +17,5 @@ Open http://localhost:3000 for the web interface. Check API liveness at http://1
 The API starts without PostgreSQL. If needed, inject `DATABASE_URL` into the API process using your private environment configuration. The root `.env.example` documents supported variables. The API reads process environment variables and does not load dotenv files automatically. Keep the database URL server-side.
 
 See the [product requirements](docs/PRD.md) and [architecture](docs/ARCHITECTURE.md).
+
+See the [privacy model](docs/PRIVACY-MODEL.md) for tool inputs, limitations, and processing boundaries.
