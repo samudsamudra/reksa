@@ -18,3 +18,5 @@ node --test apps/web/tests/url-cleaner.test.mjs
 The generated JavaScript and WebAssembly are checked in so that the frontend can build and run using Node.js alone.
 
 Paste one URL per line to process up to 100 links at a time. Blank lines are ignored. Results preserve the order of valid links, and rejected entries are listed by original line number. The input is limited to 65,536 characters total and 16,384 characters per URL.
+
+Copy the results or download a plain-text file. To run the browser regression, make playwright-core available to Node, start the production web server on port 3421, set REKSA_BROWSER to a Chromium executable, and run node apps/web/tests/browser-public-urls.cjs. Set REKSA_VERIFY_EXTERNAL=1 to also open the public fixture destinations in a separate test tab.

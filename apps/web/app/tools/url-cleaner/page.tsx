@@ -55,6 +55,19 @@ export default function UrlCleaner() {
     }
   }
 
+  function download() {
+    const blob = new Blob([result], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "reksa-cleaned-urls.txt";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+
   return (
     <main className="shell py-12">
       <a className="underline" href="/#tools">Back to tools</a>
@@ -77,7 +90,10 @@ export default function UrlCleaner() {
         <div className="mt-3 grid max-w-2xl gap-2">
           <label htmlFor="result" className="font-semibold">Cleaned URLs</label>
           <textarea id="result" readOnly rows={5} className="w-full border p-3" value={result} />
-          <button type="button" className="cta justify-self-start px-4 py-2" onClick={copy}>Copy cleaned URLs</button>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="cta px-4 py-2" onClick={copy}>Copy cleaned URLs</button>
+            <button type="button" className="cta px-4 py-2" onClick={download}>Download cleaned URLs</button>
+          </div>
           <p role="status">{copyStatus}</p>
         </div>
       )}
