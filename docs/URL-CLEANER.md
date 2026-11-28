@@ -16,3 +16,5 @@ node --test apps/web/tests/url-cleaner.test.mjs
 ```
 
 The generated JavaScript and WebAssembly are checked in so that the frontend can build and run using Node.js alone.
+
+Paste one URL per line to process up to 100 links at a time. Blank lines are ignored. Results preserve the order of valid links, and rejected entries are listed by original line number. The input is limited to 65,536 characters total and 16,384 characters per URL.
