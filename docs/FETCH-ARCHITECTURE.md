@@ -6,9 +6,11 @@ The new native `reksa-fetch` crate validates HTTPS request syntax, retains the r
 
 ## Network transport release gates
 
-- Direct native transport must enforce HTTPS and deadline, reject redirects initially, build outbound requests without client credentials, and test the real connection path.
+- Direct native transport uses Reqwest with Rustls, HTTPS-only requests, a 10-second connection timeout and 45-second request deadline, a fixed REKSA user agent, and no redirects or system proxy. It sends no browser credentials. The destination sees the client IP. This client is for native callers only; it does not enforce a relay egress policy.
 - Relay transport must validate and pin actual resolved destinations, add egress enforcement and request budgets, and omit identifying inbound headers. The relay operator can observe client and request metadata.
 - Arti is a candidate for native transport. Its client supplies a Tor stream. The HTTP and TLS layers must use that stream for all traffic without invoking the operating system resolver for the destination or substituting a direct connector. Test this with controlled infrastructure before enabling a mode.
 - Server-side Tor also exposes the user's IP and requested URL to the REKSA backend. Native Tor avoids that central trust boundary.
 
-The native transport adapters, Arti bootstrap, and live privacy measurements are pending. The engine's unit tests use in-memory sources and sinks. Run `cargo test -p reksa-fetch` to verify the current scope.
+Relay and Tor adapters, Arti bootstrap, and live IP or DNS privacy measurements are pending. The Direct adapter rejects those modes before making a request. The engine's unit tests use in-memory sources and sinks. Run `cargo test -p reksa-fetch` to verify the current scope.
+
+For the opt-in external HTTPS smoke test, run cargo test -p reksa-fetch downloads_public_https_file_with_integrity_report -- --ignored. The smoke test fetches the public REKSA README without saving it to disk.
