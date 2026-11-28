@@ -141,10 +141,10 @@ nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 .about-grid a, .site-footer a { text-decoration: underline; text-underline-offset: .23em; }
 .about-grid a { display: inline-block; margin-top: .85rem; font-weight: 650; }
 .site-footer { padding-block: 1.3rem; font-size: .875rem; }
-main.shell :is(input, textarea, select):not([type="radio"]):not([type="checkbox"]) { border-color: var(--warm-taupe); border-radius: .55rem; background: var(--warm-white); }
+.tool-workspace :is(input, textarea, select):not([type="radio"]):not([type="checkbox"]) { border-color: var(--warm-taupe); border-radius: .55rem; background: var(--warm-white); }
 :is(button, input, textarea, select):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-main.shell .cta { border-radius: .55rem; }
-main.shell .cta:hover:not(:disabled) { background: var(--cream-beige); }
+.tool-workspace .cta { border-radius: .55rem; }
+.tool-workspace .cta:hover:not(:disabled) { background: var(--cream-beige); }
 @media (min-width: 48rem) {
   .hero-grid { grid-template-columns: 1.08fr .92fr; }
   .catalog-grid { grid-template-columns: 1.2fr 1fr 1fr; align-items: start; }

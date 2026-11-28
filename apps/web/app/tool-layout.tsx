@@ -7,8 +7,8 @@ type Guide = readonly [purpose: string, steps: string, privacy: string];
 
 const guides = {
   redact: {
-    en: ["Cover visible details such as names, faces, or addresses in a PNG.", "Load an image, drag rectangles over sensitive areas or enter coordinates, then review and export a new PNG.", "Processing stays in this browser. Uncovered pixels remain visible and the original file stays unchanged."],
-    id: ["Tutupi detail yang terlihat, seperti nama, wajah, atau alamat dalam gambar PNG.", "Pilih gambar, tarik kotak di atas area sensitif atau isi koordinat, lalu tinjau dan ekspor PNG baru.", "Gambar diproses di browser. Bagian yang tidak ditutup tetap terlihat dan file asli tidak berubah."],
+    en: ["Cover visible details such as names, faces, or addresses in a PNG.", "Load an image, drag rectangles over sensitive areas or enter coordinates, then review the area list and export a new PNG.", "Processing stays in this browser. Uncovered pixels remain visible and the original file stays unchanged."],
+    id: ["Tutupi detail yang terlihat, seperti nama, wajah, atau alamat dalam gambar PNG.", "Pilih gambar, tarik kotak di atas area sensitif atau isi koordinat, lalu tinjau daftar area dan ekspor PNG baru.", "Gambar diproses di browser. Bagian yang tidak ditutup tetap terlihat dan file asli tidak berubah."],
   },
   url: {
     en: ["Remove known tracking parameters from links before you share them.", "Paste up to 100 HTTP or HTTPS URLs, one per line. Review skipped lines, then copy or download the results.", "The browser never visits the links during cleaning. Some tracking can remain, and signed links may stop working."],

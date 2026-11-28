@@ -37,6 +37,11 @@ async function run() {
     await page.mouse.move(bounds.x + 10, bounds.y + 10);
     await page.mouse.up();
     await page.getByRole("button", { name: "Export PNG" }).click();
+    await page.getByRole("link", { name: "Download redacted PNG" }).waitFor();
+    await page.getByRole("button", { name: "Remove area 1", exact: true }).click();
+    assert.equal(await page.getByRole("link", { name: "Download redacted PNG" }).count(), 0);
+    await page.getByRole("button", { name: "Remove area 2", exact: true }).waitFor();
+    await page.getByRole("button", { name: "Export PNG" }).click();
     const downloadEvent = page.waitForEvent("download");
     await page.getByRole("link", { name: "Download redacted PNG" }).click();
     const path = await (await downloadEvent).path();
@@ -49,9 +54,9 @@ async function run() {
       canvas.width = canvas.height = 32;
       const context = canvas.getContext("2d");
       context.drawImage(image, 0, 0);
-      return [ ...context.getImageData(2, 2, 1, 1).data, ...context.getImageData(11, 2, 1, 1).data ];
+      return [ ...context.getImageData(0, 0, 1, 1).data, ...context.getImageData(2, 2, 1, 1).data, ...context.getImageData(11, 2, 1, 1).data ];
     }, bytes);
-    assert.deepEqual(pixels, [0, 0, 0, 255, 255, 0, 0, 255]);
+    assert.deepEqual(pixels, [255, 0, 0, 255, 0, 0, 0, 255, 255, 0, 0, 255]);
     assert.deepEqual(external, []);
     console.log("Redaction browser test passed: flattened pixels, headers, and local processing.");
   } finally {

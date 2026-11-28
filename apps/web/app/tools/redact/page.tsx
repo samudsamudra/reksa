@@ -8,11 +8,12 @@ import { MAX_PNG_BYTES, pngDimensions, redactionRect } from "./redaction.mjs";
 type Rectangle = { x: number; y: number; width: number; height: number };
 
 export default function RedactImage() {
+  const nextAreaId = useRef(1);
   const canvas = useRef<HTMLCanvasElement>(null);
   const drag = useRef<{ pointer: number; x: number; y: number } | null>(null);
   const [draft, setDraft] = useState<Rectangle>();
   const [image, setImage] = useState<ImageBitmap>();
-  const [rectangles, setRectangles] = useState<Rectangle[]>([]);
+  const [rectangles, setRectangles] = useState<(Rectangle & { id: number })[]>([]);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [output, setOutput] = useState<Blob>();
@@ -47,6 +48,7 @@ export default function RedactImage() {
     drag.current = null;
     setDraft(undefined);
     setImage(undefined);
+    nextAreaId.current = 1;
     setRectangles([]);
     clearDownload();
     setMessage("");
@@ -106,9 +108,7 @@ export default function RedactImage() {
     const end = point(event);
     if (Math.abs(end.x - start.x) < 1 || Math.abs(end.y - start.y) < 1) return;
     const area = redactionRect(image, areaBetween(start, end));
-    clearDownload();
-    setRectangles((previous) => [...previous, area]);
-    setMessage("Redaction added.");
+    addArea(area);
   }
 
 
@@ -121,13 +121,26 @@ export default function RedactImage() {
         x: Number(data.get("x")), y: Number(data.get("y")),
         width: Number(data.get("width")), height: Number(data.get("height")),
       });
-      clearDownload();
-      setRectangles([...rectangles, area]);
-      setMessage("Redaction added.");
+      addArea(area);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Invalid rectangle.");
     }
   }
+
+  function addArea(area: Rectangle) {
+    const id = nextAreaId.current++;
+    clearDownload();
+    setRectangles((previous) => [...previous, { ...area, id }]);
+    setMessage(`Area ${id} added.`);
+  }
+
+  function removeArea(id: number) {
+    if (busy || drag.current) return;
+    clearDownload();
+    setRectangles((previous) => previous.filter((area) => area.id !== id));
+    setMessage(`Area ${id} removed. Review the preview before exporting.`);
+  }
+
 
   function exportImage() {
     if (!canvas.current || !rectangles.length || busy || drag.current || draft) return;
@@ -161,10 +174,24 @@ export default function RedactImage() {
             <button type="submit" disabled={busy || rectangles.length >= 100} className="cta px-4 py-2">Add redaction</button>
           </form>
           {rectangles.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-4">
-              <button disabled={busy} className="underline" onClick={() => { clearDownload(); setRectangles(rectangles.slice(0, -1)); setMessage("Last redaction removed."); }}>Undo last redaction</button>
-              <button disabled={busy} className="cta px-4 py-2" onClick={exportImage}>Export PNG</button>
-            </div>
+            <section className="mt-6 max-w-xl rounded-xl border border-[var(--warm-taupe)] p-4" aria-labelledby="redaction-areas">
+              <h3 id="redaction-areas" className="font-semibold">Redaction areas ({rectangles.length})</h3>
+              <ol className="mt-2 divide-y divide-[var(--latte-sand)]">
+                {rectangles.map((area) => (
+                  <li key={area.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                    <div>
+                      <p className="font-medium">Area {area.id}</p>
+                      <p className="text-sm text-[var(--muted)]">Position {area.x}, {area.y}. Size {area.width} by {area.height} pixels.</p>
+                    </div>
+                    <button type="button" disabled={busy || !!draft} aria-label={`Remove area ${area.id}`} className="px-2 py-1 underline underline-offset-4" onClick={() => removeArea(area.id)}>Remove</button>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-3 flex flex-wrap gap-4">
+                <button type="button" disabled={busy || !!draft} className="underline" onClick={() => removeArea(rectangles[rectangles.length - 1].id)}>Undo last redaction</button>
+                <button type="button" disabled={busy || !!draft} className="cta px-4 py-2" onClick={exportImage}>Export PNG</button>
+              </div>
+            </section>
           )}
         </section>
       )}
