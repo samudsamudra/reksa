@@ -36,6 +36,7 @@ export default function Home() {
       <section id="tools" className="shell py-16" aria-labelledby="tools-title">
         <h2 id="tools-title" className="font-serif text-4xl sm:text-5xl">Protect. Download. Share.</h2>
         <a href="/tools/url-cleaner" className="mt-5 inline-block font-semibold underline underline-offset-4">Open URL Tracking Cleaner</a>
+        <a href="/tools/jpeg-privacy" className="mt-5 ml-5 inline-block font-semibold underline underline-offset-4">Open JPEG Metadata Inspector &amp; Cleaner</a>
         <ul className="mt-8 grid gap-5 md:grid-cols-3">
           {tools.map((tool) => (
             <li key={tool.name} className="tool p-5">

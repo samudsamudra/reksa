@@ -28,3 +28,4 @@ pub fn clean_url(input: &str) -> Result<UrlCleaningResult, String> {
             CleanError::UnsupportedScheme => "Only HTTP and HTTPS URLs are supported.".into(),
         })
 }
+mod jpeg;

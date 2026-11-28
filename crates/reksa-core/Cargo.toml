@@ -5,3 +5,4 @@ edition = "2021"
 
 [dependencies]
 url = "2"
+kamadak-exif = "0.6"
