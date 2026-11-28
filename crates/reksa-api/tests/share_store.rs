@@ -1,3 +1,4 @@
+use reksa_api::register_share::{register_uploaded_share, RegisterError};
 use reksa_api::share_store::{redeem, revoke};
 use sqlx::{postgres::PgPoolOptions, PgPool};
 use uuid::Uuid;
@@ -65,4 +66,28 @@ async fn concurrency_expiration_and_revocation() {
     assert!(revoke(&pool, revoked, &[2; 32]).await.unwrap());
     assert!(!revoke(&pool, revoked, &[2; 32]).await.unwrap());
     assert!(redeem(&pool, revoked, &[1; 32]).await.unwrap().is_none());
+
+    let storage_key = Uuid::from_u128(4);
+    let registration = register_uploaded_share(&pool, storage_key, 128, 60, 2)
+        .await
+        .unwrap();
+    let digests: (Vec<u8>, Vec<u8>) = sqlx::query_as(
+        "SELECT access_token_hash, revoke_token_hash FROM shared_files WHERE id = $1",
+    )
+    .bind(registration.id)
+    .fetch_one(&pool)
+    .await
+    .unwrap();
+    assert_eq!(digests.0, registration.access_token.digest());
+    assert_eq!(digests.1, registration.revoke_token.digest());
+    assert_ne!(digests.0, digests.1);
+    assert!(matches!(
+        register_uploaded_share(&pool, storage_key, 128, 59, 2).await,
+        Err(RegisterError::InvalidLimits)
+    ));
+    let download = redeem(&pool, registration.id, registration.access_token.digest())
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(download.storage_key, storage_key);
 }
