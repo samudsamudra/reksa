@@ -3,10 +3,11 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Reksa | Jaga berkasmu",
-  description: "Fondasi perangkat terbuka untuk melindungi, mengunduh, dan berbagi berkas.",
+  title: "REKSA | Protect. Download. Share.",
+  description: "Open source digital privacy tools inspired by Javanese heritage.",
+  icons: { icon: "/gapura.svg" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="id"><body>{children}</body></html>;
+  return <html lang="en"><body>{children}</body></html>;
 }
